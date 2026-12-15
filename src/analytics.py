@@ -375,3 +375,47 @@ def run_analysis(data_dir="data"):
     prepared = prepare_consultations(consultas)
     hourly, heatmap, channels, response = analyze_consultations(prepared)
     return {"daily": df, "kpis": kpis, "hourly": hourly, "heatmap": heatmap, "channels": channels, "response": response, "monthly_schedules": monthly_scenarios(df, prepared, kpis)}
+
+
+def get_diagnostics(datasets):
+    """Adaptador Streamlit: indicadores históricos y escenarios recientes separados."""
+    ventas = datasets['ventas'].copy()
+    ventas['fecha'] = pd.to_datetime(ventas['fecha']).dt.normalize()
+    consultas = datasets.get('consultas', pd.DataFrame()).copy()
+    pedidos = datasets.get('pedidos', pd.DataFrame()).copy()
+    if consultas.empty or pedidos.empty:
+        return {'alertas': ['Sin datos digitales: no se puede estimar demanda no atendida.'],
+                'cuello_botella': 'Sin diagnóstico digital disponible',
+                'resumen_estado': 'Historial de ventas sin datos digitales'}
+    for table in (consultas, pedidos):
+        table['fecha'] = pd.to_datetime(table['fecha']).dt.normalize()
+    consultas = consultas[consultas['fecha'] <= ventas['fecha'].max()].copy()
+    pedidos = pedidos[pedidos['fecha'] <= ventas['fecha'].max()].copy()
+    for col in ('respondida', 'termino_en_venta'):
+        consultas[col] = consultas[col].astype(str).str.lower().eq('true')
+    daily = build_daily(ventas, consultas, pedidos)
+    recent = calculate_kpis(daily)
+    prepared = prepare_consultations(consultas)
+    hourly, heatmap, channels, response = analyze_consultations(prepared)
+    schedules = monthly_scenarios(daily, prepared, recent)
+    best = optimize_schedule(hourly, 3).iloc[0]
+    weekly = []
+    for day, group in prepared.groupby('day_name'):
+        row = optimize_schedule(group.groupby('hour').agg(unanswered=('unanswered','sum')), 3).iloc[0].to_dict()
+        weekly.append({'day': day, **row})
+    weekly = pd.DataFrame(weekly).sort_values('covered', ascending=False)
+    answered = consultas[consultas['respondida']]
+    def rate(label):
+        return float(response['conversion_rate'].get(label, 0) * 100)
+    return {'kpis': {'tasa_sin_respuesta_pct': round(100 * prepared['unanswered'].mean(), 1),
+                     'conversion_rapida_pct': round(rate('Hasta 15 min'), 1),
+                     'conversion_lenta_pct': round(rate('Más de 4 horas'), 1),
+                     'mediana_respuesta_min': float(answered['minutos_respuesta'].median())},
+            'series': {'hourly_analysis': hourly, 'heatmap': heatmap, 'channel_analysis': channels,
+                       'response_analysis': response, 'monthly_schedules': schedules, 'weekly_schedule': weekly},
+            'kpis_30d': recent,
+            'cuello_botella': f"Atención digital {int(best.start):02d}:00–{int(best.end):02d}:00",
+            'resumen_estado': 'Diagnóstico de demanda digital histórica (datos sintéticos)',
+            'alertas': [f"El bloque de 3 horas cubre {best.coverage:.1%} de consultas históricas no atendidas.",
+                        f"Conversión observada: {rate('Hasta 15 min'):.1f}% hasta 15 min y {rate('Más de 4 horas'):.1f}% después de 4 h. Asociación, no causalidad.",
+                        'La cobertura no garantiza recuperación ni rentabilidad.']}
