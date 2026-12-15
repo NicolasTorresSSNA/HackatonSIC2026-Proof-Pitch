@@ -1,43 +1,83 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+name: CI & Deploy GitHub Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies and run integration tests
+        run: |
+          pip install -r requirements.txt
+          pytest -q
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+
+      - name: Prepare static landing page
+        run: |
+          mkdir -p _site
+          cat << 'EOF' > _site/index.html
+          <!DOCTYPE html>
+          <html lang="es">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Impulso Pyme | Hackaton SIC 2026</title>
+            <style>
+              body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
+              .card { max-width: 640px; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+              h1 { margin-top: 0; font-size: 1.9rem; }
+              p { color: #cbd5e1; line-height: 1.6; }
+              code { background: #0f172a; padding: 0.2rem 0.45rem; border-radius: 6px; color: #38bdf8; }
+              .btn { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.25rem; background: #2563eb; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <h1>🥐 Impulso Pyme — Hackaton SIC 2026</h1>
+              <p>Inteligencia de negocios para pymes que detecta cuellos de botella operativos y recomienda perfiles laborales juveniles en Chile.</p>
+              <p>Esta aplicación interactiva está construida en <strong>Python + Streamlit</strong> (<code>app.py</code>). Para ejecutarla localmente:</p>
+              <p><code>pip install -r requirements.txt && streamlit run app.py</code></p>
+              <a class="btn" href="https://github.com/NicolasTorresSSNA/HackatonSIC2026-Proof-Pitch">Ver repositorio en GitHub</a>
+            </div>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload Pages artifact (v4)
+        uses: actions/upload-pages-artifact@v4
         with:
-          # Upload entire repository
-          path: '.'
+          path: "_site"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
