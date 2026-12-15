@@ -6,62 +6,62 @@ from pathlib import Path
 
 import pandas as pd
 
-from app import VENTAS_COLUMNS, run_full_pipeline
+from app import DATASETS_CATALOG, VENTAS_COLUMNS, run_full_pipeline
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SRC_DIR = BASE_DIR / "src"
-DATA_DIR = BASE_DIR / "data"
 
 
-def test_data_files_present() -> None:
-    """Verifica que los CSV base del caso panadería estén en data/."""
-    for filename in ("ventas.csv", "consultas.csv", "pedidos.csv", "clientes.csv"):
-        assert (DATA_DIR / filename).exists(), f"Falta data/{filename}"
+def test_all_three_dataset_folders_present() -> None:
+    """Verifica que las 3 carpetas de rubros (panaderia, pizzeria, tienda_regalos) tengan sus CSV."""
+    for key, cfg in DATASETS_CATALOG.items():
+        base = cfg["dir"]
+        for field in ("ventas", "consultas", "pedidos", "clientes"):
+            assert (base / cfg[field]).exists(), f"Falta {base / cfg[field]} para {key}"
 
 
-def test_full_pipeline_happy_path_bakery_data() -> None:
-    """Valida el flujo completo con ventas.csv + tablas sintéticas y regla DATOS.md."""
-    result = run_full_pipeline()
+def test_full_pipeline_happy_path_all_datasets() -> None:
+    """Valida el flujo completo en los 3 datasets y que ventas_futuro nunca se filtre."""
+    for key in ("panaderia", "pizzeria", "tienda_regalos"):
+        result = run_full_pipeline(dataset_key=key)
 
-    datasets = result["datasets"]
-    ventas = datasets["ventas"]
-    assert isinstance(ventas, pd.DataFrame) and len(ventas) > 100000
-    for col in VENTAS_COLUMNS:
-        assert col in ventas.columns
+        datasets = result["datasets"]
+        ventas = datasets["ventas"]
+        assert isinstance(ventas, pd.DataFrame) and len(ventas) > 1000
+        for col in VENTAS_COLUMNS:
+            assert col in ventas.columns
 
-    # Regla estricta DATOS.md: ventas_futuro.csv (> 2026-12-13) NO debe filtrarse como dato conocido
-    assert str(ventas["fecha"].max()) <= "2026-12-13"
-    assert datasets["usa_sinteticos"] is True
+        assert str(ventas["fecha"].max()) <= "2026-12-13"
+        assert datasets["usa_sinteticos"] is True
 
-    diag = result["diagnostico"]
-    kpis = diag["kpis"]
-    for key in (
-        "ventas_mensuales_prom",
-        "ticket_meson_clp",
-        "ticket_digital_clp",
-        "tasa_sin_respuesta_pct",
-        "conversion_rapida_pct",
-    ):
-        assert key in kpis
+        diag = result["diagnostico"]
+        for kpi_key in (
+            "ventas_mensuales_prom",
+            "ticket_meson_clp",
+            "ticket_digital_clp",
+            "tasa_sin_respuesta_pct",
+            "conversion_rapida_pct",
+        ):
+            assert kpi_key in diag["kpis"]
 
-    pred = result["prediccion"]
-    assert isinstance(pred["proyeccion"], pd.DataFrame)
-    assert list(pred["proyeccion"].columns) == [
-        "periodo",
-        "ventas_base_clp",
-        "ventas_con_mejora_clp",
-    ]
-    assert len(pred["oportunidades"]) >= 2
+        pred = result["prediccion"]
+        assert isinstance(pred["proyeccion"], pd.DataFrame)
+        assert list(pred["proyeccion"].columns) == [
+            "periodo",
+            "ventas_base_clp",
+            "ventas_con_mejora_clp",
+        ]
+        assert len(pred["oportunidades"]) >= 2
 
-    sim = result["simulacion"]
-    assert "costo_neto_mensual_clp" in sim
-    for esc in ("pesimista", "moderado", "optimista"):
-        assert esc in sim["escenarios"]
-        assert "beneficio_neto_clp" in sim["escenarios"][esc]
+        sim = result["simulacion"]
+        assert "costo_neto_mensual_clp" in sim
+        for esc in ("pesimista", "moderado", "optimista"):
+            assert esc in sim["escenarios"]
+            assert "beneficio_neto_clp" in sim["escenarios"][esc]
 
-    perfil = result["perfil"]
-    assert perfil["cargo"]
-    assert len(perfil["aviso_laboral_texto"]) > 50
+        perfil = result["perfil"]
+        assert perfil["cargo"]
+        assert len(perfil["aviso_laboral_texto"]) > 50
 
 
 def test_resilience_with_incomplete_uploaded_csv() -> None:

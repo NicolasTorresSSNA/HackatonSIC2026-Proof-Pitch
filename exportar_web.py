@@ -1,7 +1,8 @@
 """Exporta los resultados del pipeline de app.py a assets/js/data.js para la demo web (GitHub Pages).
 
 GitHub Pages solo sirve archivos estáticos, así que la demo web no puede correr Python. Este script
-ejecuta el mismo pipeline que la app Streamlit y guarda los resultados en un archivo JS.
+ejecuta el mismo pipeline que la app Streamlit para los 3 rubros (panaderia, pizzeria, tienda_regalos)
+y guarda los resultados en assets/js/data.js.
 
 Uso: python exportar_web.py   (volver a correrlo si cambian data/ o la lógica de app.py)
 """
@@ -33,8 +34,9 @@ def _records(df, cols):
     return [{c: (v.item() if hasattr(v, "item") else v) for c, v in zip(cols, fila)} for fila in df[cols].itertuples(index=False)]
 
 
-def main() -> None:
-    res = app.run_full_pipeline()
+def _export_single(dataset_key: str) -> dict:
+    cfg = app.DATASETS_CATALOG[dataset_key]
+    res = app.run_full_pipeline(dataset_key=dataset_key, margen_bruto_pct=float(cfg["margen_default"]))
     datasets = res["datasets"]
     diag = res["diagnostico"]
     pred = res["prediccion"]
@@ -43,10 +45,23 @@ def main() -> None:
     gap = app._estimate_digital_gap_stats(datasets["consultas"], datasets["pedidos"])
     mensual = app._compute_monthly_sales(datasets["ventas"])
     completos = mensual[mensual["dias_abiertos"] >= 15]
+    if completos.empty:
+        completos = mensual
     verano = completos[completos["periodo"].str[-2:].isin(["01", "02"])]
 
-    data = {
+    return {
         "generado": date.today().isoformat(),
+        "meta": {
+            "key": dataset_key,
+            "nombre": cfg["nombre"],
+            "etiqueta": cfg["etiqueta"],
+            "rango_texto": cfg["rango_texto"],
+            "ventas_csv": cfg["ventas"],
+            "margen_default": cfg["margen_default"],
+            "rubro_texto": cfg["rubro_texto"],
+            "franja_peak": cfg["franja_peak"],
+            "habilidad_rubro": cfg["habilidad_rubro"],
+        },
         "kpis": diag["kpis"],
         "cuello_botella": diag["cuello_botella"],
         "resumen_estado": diag["resumen_estado"],
@@ -72,13 +87,18 @@ def main() -> None:
         },
     }
 
+
+def main() -> None:
+    all_datasets = {key: _export_single(key) for key in ("panaderia", "pizzeria", "tienda_regalos")}
+
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(
         "// Generado por exportar_web.py desde data/ y app.py. No editar a mano.\n"
-        "window.IMPULSO_DATA = " + json.dumps(data, ensure_ascii=False, indent=1, default=float) + ";\n",
+        "window.IMPULSO_DATASETS = " + json.dumps(all_datasets, ensure_ascii=False, indent=1, default=float) + ";\n"
+        "window.IMPULSO_DATA = window.IMPULSO_DATASETS.panaderia;\n",
         encoding="utf-8",
     )
-    print(f"Escrito {SALIDA} ({SALIDA.stat().st_size / 1024:.1f} KB)")
+    print(f"Escrito {SALIDA} ({SALIDA.stat().st_size / 1024:.1f} KB) con {len(all_datasets)} datasets.")
 
 
 if __name__ == "__main__":

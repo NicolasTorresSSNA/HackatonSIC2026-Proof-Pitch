@@ -1,12 +1,15 @@
 // Demo web de Impulso Pyme. Datos: assets/js/data.js (exportar_web.py). Simulador: assets/js/sim.js.
 (function () {
   "use strict";
-  var D = window.IMPULSO_DATA, S = window.ImpulsoSim;
-  if (!D || !S) {
+  var ALL = window.IMPULSO_DATASETS || (window.IMPULSO_DATA ? { panaderia: window.IMPULSO_DATA } : null);
+  var S = window.ImpulsoSim;
+  if (!ALL || !S) {
     document.querySelector(".demo-head").insertAdjacentHTML("beforeend",
       '<div class="callout bad">No se pudieron cargar los datos de la demo (assets/js/data.js).</div>');
     return;
   }
+  var currentKey = "panaderia";
+  var D = ALL[currentKey] || ALL[Object.keys(ALL)[0]];
   var clp = S.clp, fmt = S.fmt;
   var $ = function (id) { return document.getElementById(id); };
   var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -85,6 +88,42 @@
     return '<div class="kpi"><div class="label">' + label + '</div><div class="value ' + (cls || "") + '">' + value + '</div><div class="delta">' + delta + "</div></div>";
   }
   var SYN = '<span class="tag tag-synth">Sintético</span>';
+
+  /* ========== 0. Selector de Datasets ========== */
+  var dsBtns = Array.prototype.slice.call(document.querySelectorAll("[data-dataset]"));
+  function renderHeader() {
+    var meta = D.meta || { nombre: "Panadería y Pastelería del Litoral Central", rango_texto: "jun 2025 – 13 dic 2026", ventas_csv: "ventas.csv" };
+    if ($("demo-title")) $("demo-title").textContent = meta.nombre;
+    if ($("demo-meta")) {
+      $("demo-meta").innerHTML =
+        '<span class="tag tag-real">Ventas reales</span> ' + fmt(D.kpis.boletas_totales, "int") +
+        ' boletas (' + esc(meta.rango_texto) + '), dataset adaptado a Chile. ' +
+        '<span class="tag tag-synth">Sintético</span> consultas, pedidos y clientes. ' +
+        'Los costos y márgenes son supuestos que puedes ajustar en el paso 3.';
+    }
+    if ($("tag-ventas-csv")) $("tag-ventas-csv").textContent = meta.ventas_csv || "ventas.csv";
+  }
+
+  function selectDataset(key, resetMargin) {
+    if (!ALL[key]) return;
+    currentKey = key;
+    D = ALL[key];
+    dsBtns.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-dataset") === key ? "true" : "false");
+    });
+    if (resetMargin && D.meta && D.meta.margen_default) {
+      params.margen = D.meta.margen_default;
+      writeControls();
+    }
+    renderHeader();
+    renderCharts();
+  }
+
+  dsBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selectDataset(btn.getAttribute("data-dataset"), true);
+    });
+  });
 
   /* ========== 1. Diagnóstico ========== */
   function renderDiag() {
@@ -204,7 +243,7 @@
   /* ========== 4. Perfil ========== */
   var lastPerfil = null;
   function renderPerfil() {
-    var p = S.recommendProfile(D.kpis, params.costo);
+    var p = S.recommendProfile(D.kpis, params.costo, D.meta);
     lastPerfil = p;
     $("perfil-cargo").textContent = "Perfil recomendado: " + p.cargo;
     $("perfil-just").textContent = p.justificacion_match;
@@ -284,9 +323,8 @@
 
   /* ========== Inicio ========== */
   writeControls();
-  renderDiag();
-  renderPred();
-  renderSim();
+  var qDs = new URLSearchParams(location.search).get("dataset");
+  selectDataset(qDs && ALL[qDs] ? qDs : currentKey, false);
   var inicial = $("tab-" + location.hash.slice(1));
   if (inicial) select(inicial);
 })();

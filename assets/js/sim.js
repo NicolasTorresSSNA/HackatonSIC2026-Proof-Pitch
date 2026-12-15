@@ -79,32 +79,37 @@
     };
   }
 
-  function recommendProfile(kpis, presupuesto) {
+  function recommendProfile(kpis, presupuesto, meta) {
     presupuesto = presupuesto || 680000;
+    meta = meta || {};
+    var rubro = meta.rubro_texto || "panadería-pastelería";
+    var peak = meta.franja_peak || "10:00–13:00 hrs";
+    var habRubro = meta.habilidad_rubro || "stock diario de panadería, bollería y pastelería";
+
     var jc = presupuesto >= 580000;
     var modalidad = jc
-      ? "Jornada Completa Temporada Alta (Dic–Mar, turnos focalizados en peak 09:30–14:00 y cierre tarde)"
-      : "Media Jornada (20–30 hrs/sem en franja crítica 09:30–14:00 y fines de semana)";
+      ? "Jornada Completa Temporada Alta (Dic–Mar, turnos focalizados en peak " + peak + ")"
+      : "Media Jornada (20–30 hrs/sem en franja crítica " + peak + " y fines de semana)";
     var liq = pyRound(presupuesto * 0.84 / 1000, 0) * 1000;
     var rango = clp(Math.max(liq - 40000, 380000)) + " - " + clp(liq + 50000) + " líquido mensual (Supuesto configurable)";
     var cargo = "Asistente Junior de Ventas Digitales y Gestión de Encargos";
-    var formacion = "Joven 18 a 29 años — Egresado/a o estudiante de Técnico en Administración, Gastronomía/Comercio o Marketing Digital " +
+    var formacion = "Joven 18 a 29 años — Egresado/a o estudiante de Técnico en Administración, Comercio o Marketing Digital " +
       "(Litoral Central: El Quisco, Algarrobo, El Tabo, San Antonio)";
     var skills = [
       "Atención ágil por WhatsApp Business (60% del flujo) e Instagram (25%) con meta de respuesta ≤ 15 min",
       "Organización de comandas/encargos con hora de retiro y confirmación de pago/abono",
-      "Manejo básico de planillas (Excel / Google Sheets) para stock diario de panadería, bollería y pastelería",
+      "Manejo básico de planillas (Excel / Google Sheets) para " + habRubro,
       "Trato cordial en punto de entrega rápida para clientes locales y veraneantes"
     ];
     var tareas = [
       "Semana 1-2 (Diciembre): Configurar catálogo y respuestas rápidas en WhatsApp Business antes del peak de enero.",
-      "Mes 1 (Enero): Cubrir 100% de consultas en horario crítico (10:00–13:00 y tarde), bajando mensajes sin responder (<5%).",
-      "Mes 2-3 (Febrero-Marzo): Implementar confirmación previa en encargos sobre $10.000 para reducir a la mitad pedidos no retirados."
+      "Mes 1 (Enero): Cubrir 100% de consultas en horario crítico (" + peak + "), bajando mensajes sin responder (<5%).",
+      "Mes 2-3 (Febrero-Marzo): Implementar confirmación previa en encargos de mayor ticket para reducir a la mitad pedidos no retirados."
     ];
     var just = "Los datos muestran que el " + kpis.tasa_sin_respuesta_pct + "% de las consultas digitales quedan sin responder porque coinciden con el " +
-      "colapso del mesón (10:00–13:00 hrs), pese a que cada encargo digital promedia " + clp(kpis.ticket_digital_clp) +
+      "colapso del mesón (" + peak + "), pese a que cada encargo digital promedia " + clp(kpis.ticket_digital_clp) +
       " (vs " + clp(kpis.ticket_meson_clp) + " en mostrador). Un perfil joven nativo digital resuelve exactamente ese cuello de botella " +
-      "justo antes de que las ventas se dupliquen en enero y febrero.";
+      "en esta " + rubro + ".";
     var aviso = "📢 SE BUSCA TALENTO JUVENIL — " + cargo.toUpperCase() + "\n" +
       "Ubicación: Litoral Central (El Quisco / Algarrobo)\n" +
       "Modalidad: " + modalidad + "\n" +
@@ -112,7 +117,7 @@
       "Perfil: " + formacion + " — ¡No exigimos años de experiencia previa!\n\n" +
       "Tu misión en el equipo:\n" + tareas.map(function (t) { return "- " + t; }).join("\n") +
       "\n\nQué buscamos:\n" + skills.map(function (s) { return "- " + s; }).join("\n") +
-      "\n\n¡Súmate esta temporada y lidera el canal digital de una panadería-pastelería en pleno crecimiento!";
+      "\n\n¡Súmate esta temporada y lidera el canal digital de una " + rubro + " en pleno crecimiento!";
     return {
       cargo: cargo, modalidad: modalidad, rango_sueldo_clp: rango, formacion_sugerida: formacion,
       habilidades_clave: skills, tareas_impacto_90_dias: tareas, justificacion_match: just, aviso_laboral_texto: aviso

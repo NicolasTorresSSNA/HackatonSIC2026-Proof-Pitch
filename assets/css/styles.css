@@ -108,6 +108,11 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 
 /* ---------- Demo ---------- */
 .demo-head { padding: 2rem 0 1rem; }
+.dataset-bar { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 1rem 0 .4rem; }
+.dataset-bar-label { font-size: .85rem; font-weight: 700; color: var(--c-muted); text-transform: uppercase; letter-spacing: .04em; margin-right: .2rem; }
+.ds-btn { background: #fff; border: 1.5px solid var(--c-line); border-radius: 999px; padding: .5rem 1rem; font: inherit; font-size: .92rem; font-weight: 600; color: var(--c-ink); cursor: pointer; transition: all .15s ease; }
+.ds-btn:hover { border-color: var(--c-primary); color: var(--c-primary); }
+.ds-btn[aria-pressed="true"] { background: var(--c-primary); border-color: var(--c-primary); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, .22); }
 .tabs { display: flex; gap: .4rem; border-bottom: 1px solid var(--c-line); overflow-x: auto; margin-bottom: 1.5rem; }
 .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: .8rem 1rem; font: inherit; font-weight: 600; color: var(--c-muted); cursor: pointer; white-space: nowrap; }
 .tab[aria-selected="true"] { color: var(--c-primary); border-bottom-color: var(--c-primary); }

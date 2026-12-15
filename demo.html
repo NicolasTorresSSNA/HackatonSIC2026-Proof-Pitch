@@ -24,8 +24,14 @@
   <main id="contenido" class="container">
     <div class="demo-head">
       <span class="eyebrow">Demo interactiva</span>
-      <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">Panadería y Pastelería del Litoral Central</h1>
-      <p class="muted small">
+      <div class="dataset-bar" role="group" aria-label="Seleccionar dataset de ejemplo">
+        <span class="dataset-bar-label">Datasets:</span>
+        <button class="ds-btn" type="button" data-dataset="panaderia" aria-pressed="true">🥐 1. Panadería</button>
+        <button class="ds-btn" type="button" data-dataset="pizzeria" aria-pressed="false">🍕 2. Pizzería</button>
+        <button class="ds-btn" type="button" data-dataset="tienda_regalos" aria-pressed="false">🎁 3. Tienda de Regalos</button>
+      </div>
+      <h1 id="demo-title" style="font-size:clamp(1.6rem,4vw,2.4rem)">Panadería y Pastelería del Litoral Central</h1>
+      <p class="muted small" id="demo-meta">
         <span class="tag tag-real">Ventas reales</span> 105.855 boletas (jun 2025 – 13 dic 2026), de un dataset público adaptado a Chile.
         <span class="tag tag-synth">Sintético</span> consultas, pedidos y clientes.
         Los costos y márgenes son supuestos que puedes ajustar en el paso 3.
@@ -45,7 +51,7 @@
       <div class="grid grid-4" id="kpis"></div>
       <div class="grid grid-2">
         <div class="card chart-card">
-          <h3>Ventas mensuales <span class="tag tag-real">ventas.csv</span></h3>
+          <h3>Ventas mensuales <span class="tag tag-real" id="tag-ventas-csv">ventas.csv</span></h3>
           <div class="legend"><span style="--sw:#1d4ed8">Mes normal</span><span style="--sw:#f59e0b">Verano (ene–feb)</span></div>
           <div id="ch-mensual"></div>
         </div>

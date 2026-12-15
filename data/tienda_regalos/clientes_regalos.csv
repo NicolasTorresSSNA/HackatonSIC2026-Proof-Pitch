@@ -1,0 +1,239 @@
+cliente_id,canal,comuna,primera_compra
+1,Teléfono,El Quisco,2025-12-03
+2,WhatsApp,El Quisco,2025-12-04
+3,WhatsApp,Cartagena,2025-12-05
+4,Instagram,San Antonio,2025-12-05
+5,WhatsApp,El Quisco,2025-12-07
+6,Instagram,El Quisco,2025-12-12
+7,Teléfono,El Quisco,2025-12-14
+8,Teléfono,El Quisco,2025-12-18
+9,Instagram,El Quisco,2025-12-18
+10,WhatsApp,Algarrobo,2025-12-19
+11,Instagram,El Quisco,2025-12-22
+12,Instagram,Algarrobo,2026-01-05
+13,WhatsApp,El Quisco,2026-01-06
+14,WhatsApp,Cartagena,2026-01-07
+15,WhatsApp,Santiago,2026-01-06
+16,Teléfono,Algarrobo,2026-01-14
+17,WhatsApp,El Tabo,2026-01-15
+18,Teléfono,El Quisco,2026-01-18
+19,Instagram,El Tabo,2026-01-29
+20,Instagram,Santiago,2026-01-29
+21,WhatsApp,El Quisco,2026-02-05
+22,WhatsApp,El Quisco,2026-02-04
+23,WhatsApp,Algarrobo,2026-02-08
+24,WhatsApp,El Quisco,2026-02-08
+25,Instagram,El Quisco,2026-02-15
+26,Instagram,El Quisco,2026-02-15
+27,WhatsApp,El Quisco,2026-02-15
+28,Teléfono,El Quisco,2026-02-16
+29,Teléfono,Cartagena,2026-02-15
+30,Instagram,El Quisco,2026-02-17
+31,WhatsApp,Algarrobo,2026-02-18
+32,WhatsApp,El Tabo,2026-02-20
+33,Instagram,Algarrobo,2026-03-29
+34,WhatsApp,El Quisco,2026-02-22
+35,WhatsApp,El Quisco,2026-05-05
+36,WhatsApp,El Tabo,2026-03-01
+37,WhatsApp,Algarrobo,2026-03-03
+38,Instagram,El Quisco,2026-03-03
+39,WhatsApp,Algarrobo,2026-03-04
+40,WhatsApp,El Quisco,2026-03-13
+41,WhatsApp,El Tabo,2026-03-15
+42,WhatsApp,El Quisco,2026-03-20
+43,WhatsApp,El Quisco,2026-03-27
+44,WhatsApp,El Quisco,2026-03-19
+45,WhatsApp,San Antonio,2026-03-23
+46,Teléfono,El Quisco,2026-03-26
+47,Teléfono,El Quisco,2026-03-26
+48,WhatsApp,El Quisco,2026-03-30
+49,WhatsApp,El Quisco,2026-03-27
+50,Instagram,El Quisco,2026-03-29
+51,WhatsApp,El Tabo,2026-04-02
+52,Teléfono,El Quisco,2026-04-10
+53,Instagram,Algarrobo,2026-04-08
+54,WhatsApp,San Antonio,2026-04-10
+55,WhatsApp,El Quisco,2026-04-12
+56,Teléfono,El Quisco,2026-04-14
+57,WhatsApp,El Quisco,2026-04-17
+58,WhatsApp,El Quisco,2026-04-19
+59,Instagram,El Quisco,2026-04-19
+60,Teléfono,El Quisco,2026-04-19
+61,Teléfono,El Quisco,2026-04-22
+62,WhatsApp,El Tabo,2026-04-23
+63,WhatsApp,El Quisco,2026-04-24
+64,WhatsApp,Algarrobo,2026-04-24
+65,Teléfono,El Quisco,2026-04-24
+66,Instagram,El Quisco,2026-04-26
+67,Instagram,El Quisco,2026-04-29
+68,WhatsApp,El Quisco,2026-05-08
+69,Instagram,Santiago,2026-06-02
+70,WhatsApp,El Quisco,2026-05-12
+71,WhatsApp,El Tabo,
+72,WhatsApp,El Tabo,2026-05-21
+73,Instagram,San Antonio,2026-05-24
+74,WhatsApp,El Tabo,2026-05-25
+75,WhatsApp,El Quisco,2026-05-26
+76,WhatsApp,Algarrobo,2026-05-25
+77,WhatsApp,El Quisco,2026-05-31
+78,WhatsApp,San Antonio,2026-05-28
+79,WhatsApp,El Quisco,2026-05-29
+80,WhatsApp,Cartagena,2026-05-31
+81,WhatsApp,El Quisco,
+82,WhatsApp,Algarrobo,2026-06-02
+83,Instagram,El Quisco,2026-05-31
+84,WhatsApp,El Quisco,2026-06-02
+85,WhatsApp,El Quisco,2026-06-05
+86,WhatsApp,El Quisco,2026-06-09
+87,Instagram,El Tabo,2026-06-07
+88,WhatsApp,El Quisco,2026-06-14
+89,WhatsApp,El Quisco,2026-06-10
+90,WhatsApp,El Quisco,2026-06-14
+91,WhatsApp,Algarrobo,2026-10-13
+92,Teléfono,El Quisco,2026-06-16
+93,WhatsApp,Algarrobo,2026-06-18
+94,Teléfono,El Quisco,2026-06-17
+95,WhatsApp,El Quisco,2026-06-21
+96,WhatsApp,El Quisco,2026-06-19
+97,Teléfono,El Quisco,2026-06-21
+98,WhatsApp,El Tabo,2026-06-23
+99,Instagram,El Tabo,2026-06-26
+100,WhatsApp,Algarrobo,2026-06-26
+101,WhatsApp,San Antonio,2026-06-26
+102,Instagram,El Quisco,2026-06-28
+103,WhatsApp,Algarrobo,2026-06-29
+104,WhatsApp,Algarrobo,2026-06-28
+105,WhatsApp,El Quisco,2026-07-02
+106,WhatsApp,Santiago,2026-06-30
+107,WhatsApp,San Antonio,2026-06-30
+108,WhatsApp,El Quisco,2026-07-01
+109,WhatsApp,El Quisco,2026-07-05
+110,Instagram,Algarrobo,2026-07-05
+111,Instagram,El Quisco,2026-07-09
+112,WhatsApp,El Quisco,2026-07-13
+113,Instagram,Algarrobo,2026-07-13
+114,WhatsApp,El Tabo,2026-07-10
+115,WhatsApp,Cartagena,2026-07-14
+116,Instagram,El Quisco,2026-07-17
+117,Instagram,El Quisco,2026-07-19
+118,Instagram,El Quisco,2026-07-19
+119,WhatsApp,El Quisco,2026-07-23
+120,WhatsApp,Algarrobo,2026-07-23
+121,Instagram,Santiago,2026-07-29
+122,Instagram,El Quisco,2026-07-30
+123,WhatsApp,San Antonio,2026-08-02
+124,Instagram,El Quisco,2026-07-30
+125,WhatsApp,Santiago,2026-08-02
+126,Instagram,El Tabo,2026-07-31
+127,WhatsApp,El Quisco,2026-07-31
+128,WhatsApp,El Tabo,2026-08-02
+129,Instagram,El Quisco,2026-11-29
+130,Teléfono,Algarrobo,2026-08-07
+131,WhatsApp,El Tabo,2026-08-10
+132,WhatsApp,El Quisco,2026-08-10
+133,Instagram,Algarrobo,2026-08-13
+134,WhatsApp,San Antonio,2026-08-13
+135,WhatsApp,Algarrobo,2026-08-11
+136,WhatsApp,San Antonio,2026-08-16
+137,Teléfono,Cartagena,2026-08-14
+138,Teléfono,El Quisco,2026-08-18
+139,Instagram,El Quisco,2026-08-17
+140,Instagram,Cartagena,2026-08-17
+141,WhatsApp,Algarrobo,2026-08-20
+142,WhatsApp,Algarrobo,2026-09-07
+143,Instagram,Algarrobo,2026-08-23
+144,Teléfono,Algarrobo,2026-08-25
+145,Teléfono,El Quisco,2026-08-25
+146,Instagram,El Quisco,2026-08-30
+147,Teléfono,Algarrobo,2026-08-27
+148,WhatsApp,El Tabo,2026-08-30
+149,WhatsApp,El Tabo,2026-08-30
+150,Teléfono,Algarrobo,2026-09-01
+151,WhatsApp,San Antonio,2026-09-01
+152,WhatsApp,Algarrobo,2026-09-02
+153,WhatsApp,Santiago,
+154,WhatsApp,Algarrobo,2026-09-03
+155,Instagram,El Quisco,2026-09-07
+156,Teléfono,Algarrobo,2026-09-06
+157,WhatsApp,El Quisco,2026-09-08
+158,WhatsApp,El Tabo,2026-09-13
+159,Instagram,Cartagena,2026-09-13
+160,Teléfono,El Quisco,2026-09-13
+161,WhatsApp,El Quisco,2026-09-14
+162,WhatsApp,Algarrobo,2026-09-18
+163,WhatsApp,El Quisco,2026-09-18
+164,WhatsApp,El Tabo,2026-09-18
+165,WhatsApp,El Quisco,2026-09-20
+166,WhatsApp,Algarrobo,2026-09-21
+167,Teléfono,El Quisco,2026-09-24
+168,WhatsApp,El Quisco,2026-09-25
+169,Instagram,El Quisco,2026-09-24
+170,WhatsApp,El Quisco,
+171,Instagram,El Quisco,2026-09-25
+172,Instagram,El Quisco,2026-09-28
+173,WhatsApp,El Quisco,2026-09-30
+174,Instagram,San Antonio,2026-10-01
+175,Teléfono,Algarrobo,2026-10-04
+176,WhatsApp,San Antonio,2026-10-04
+177,WhatsApp,San Antonio,2026-10-04
+178,WhatsApp,Cartagena,2026-10-05
+179,WhatsApp,El Quisco,2026-10-09
+180,Teléfono,El Quisco,
+181,Instagram,Cartagena,2026-10-09
+182,Instagram,El Quisco,2026-10-08
+183,WhatsApp,El Quisco,2026-10-12
+184,WhatsApp,Algarrobo,2026-10-11
+185,WhatsApp,El Quisco,2026-10-12
+186,Instagram,El Quisco,2026-10-12
+187,WhatsApp,El Tabo,2026-10-12
+188,Instagram,El Quisco,2026-10-13
+189,Teléfono,El Quisco,2026-10-14
+190,WhatsApp,El Quisco,2026-10-15
+191,WhatsApp,El Quisco,2026-10-18
+192,Instagram,Algarrobo,2026-10-20
+193,Instagram,El Quisco,2026-10-20
+194,Instagram,Algarrobo,2026-10-21
+195,Instagram,Cartagena,
+196,Instagram,Cartagena,2026-10-23
+197,WhatsApp,Algarrobo,2026-10-30
+198,WhatsApp,El Quisco,2026-11-02
+199,WhatsApp,El Quisco,2026-11-05
+200,WhatsApp,El Quisco,2026-11-05
+201,Teléfono,San Antonio,2026-11-09
+202,WhatsApp,Cartagena,2026-11-11
+203,WhatsApp,El Quisco,2026-11-11
+204,WhatsApp,Santiago,2026-11-13
+205,Teléfono,Algarrobo,2026-11-11
+206,WhatsApp,El Quisco,2026-11-13
+207,Teléfono,Santiago,2026-11-13
+208,WhatsApp,El Tabo,2026-11-16
+209,WhatsApp,El Quisco,2026-11-15
+210,WhatsApp,El Quisco,2026-11-15
+211,WhatsApp,Santiago,
+212,WhatsApp,El Quisco,2026-11-20
+213,Instagram,San Antonio,2026-11-20
+214,WhatsApp,El Tabo,2026-11-22
+215,WhatsApp,Algarrobo,2026-11-19
+216,Instagram,El Quisco,2026-11-27
+217,WhatsApp,El Quisco,2026-11-29
+218,Instagram,Algarrobo,2026-11-29
+219,Instagram,Algarrobo,2026-11-27
+220,Teléfono,Algarrobo,2026-11-29
+221,WhatsApp,Cartagena,2026-11-29
+222,Instagram,El Quisco,2026-12-01
+223,WhatsApp,El Quisco,2026-12-04
+224,Instagram,El Tabo,2026-12-04
+225,WhatsApp,Cartagena,2026-12-06
+226,WhatsApp,Algarrobo,2026-12-02
+227,WhatsApp,El Tabo,2026-12-06
+228,WhatsApp,El Tabo,2026-12-04
+229,Instagram,Algarrobo,
+230,Instagram,El Quisco,2026-12-07
+231,WhatsApp,San Antonio,2026-12-08
+232,Teléfono,Santiago,2026-12-11
+233,Teléfono,El Quisco,2026-12-09
+234,WhatsApp,El Quisco,2026-12-13
+235,WhatsApp,San Antonio,2026-12-10
+236,WhatsApp,El Quisco,2026-12-13
+237,WhatsApp,El Quisco,2026-12-11
+238,WhatsApp,San Antonio,2026-12-13

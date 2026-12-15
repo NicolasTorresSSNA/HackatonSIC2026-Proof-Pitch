@@ -13,10 +13,55 @@ import streamlit as st
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 
-VENTAS_PATH = DATA_DIR / "ventas.csv"
-CONSULTAS_PATH = DATA_DIR / "consultas.csv"
-PEDIDOS_PATH = DATA_DIR / "pedidos.csv"
-CLIENTES_PATH = DATA_DIR / "clientes.csv"
+DATASETS_CATALOG: dict[str, dict[str, Any]] = {
+    "panaderia": {
+        "nombre": "Panadería y Pastelería del Litoral Central",
+        "etiqueta": "🥐 Panadería",
+        "dir": DATA_DIR / "panaderia",
+        "ventas": "ventas.csv",
+        "consultas": "consultas.csv",
+        "pedidos": "pedidos.csv",
+        "clientes": "clientes.csv",
+        "rango_texto": "jun 2025 – 13 dic 2026",
+        "margen_default": 60,
+        "rubro_texto": "panadería-pastelería",
+        "franja_peak": "10:00–13:00 hrs",
+        "habilidad_rubro": "stock diario de panadería, bollería y pastelería",
+    },
+    "pizzeria": {
+        "nombre": "Pizzería del Litoral Central",
+        "etiqueta": "🍕 Pizzería",
+        "dir": DATA_DIR / "pizzeria",
+        "ventas": "ventas_pizzeria.csv",
+        "consultas": "consultas_pizzeria.csv",
+        "pedidos": "pedidos_pizzeria.csv",
+        "clientes": "clientes_pizzeria.csv",
+        "rango_texto": "dic 2025 – 10 dic 2026",
+        "margen_default": 65,
+        "rubro_texto": "pizzería",
+        "franja_peak": "12:00–14:00 y 18:00–20:00 hrs",
+        "habilidad_rubro": "toma de comandas, tiempos de horno y despacho de pizzas",
+    },
+    "tienda_regalos": {
+        "nombre": "Tienda de Regalos y Decoración",
+        "etiqueta": "🎁 Tienda de Regalos",
+        "dir": DATA_DIR / "tienda_regalos",
+        "ventas": "ventas_regalos.csv",
+        "consultas": "consultas_regalos.csv",
+        "pedidos": "pedidos_regalos.csv",
+        "clientes": "clientes_regalos.csv",
+        "rango_texto": "dic 2025 – 13 dic 2026",
+        "margen_default": 50,
+        "rubro_texto": "tienda de regalos y decoración",
+        "franja_peak": "12:00–15:00 hrs",
+        "habilidad_rubro": "catálogo de regalos, decoración, cocina y control de stock",
+    },
+}
+
+VENTAS_PATH = DATASETS_CATALOG["panaderia"]["dir"] / "ventas.csv"
+CONSULTAS_PATH = DATASETS_CATALOG["panaderia"]["dir"] / "consultas.csv"
+PEDIDOS_PATH = DATASETS_CATALOG["panaderia"]["dir"] / "pedidos.csv"
+CLIENTES_PATH = DATASETS_CATALOG["panaderia"]["dir"] / "clientes.csv"
 # Nota DATOS.md: data/ventas_futuro.csv existe SOLO para medir error offline del pronóstico.
 # Nunca se carga ni se expone como dato conocido por la pyme en la interfaz.
 
@@ -113,18 +158,26 @@ def _normalize_ventas_df(df: pd.DataFrame) -> pd.DataFrame:
     return clean[VENTAS_COLUMNS]
 
 
-@functools.lru_cache(maxsize=1)
-def _load_demo_bundle_cached() -> dict[str, Any]:
-    """Lee una sola vez los CSV de data/ para que la interacción en Streamlit sea instantánea."""
-    ventas = pd.read_csv(VENTAS_PATH) if VENTAS_PATH.exists() else _minimal_ventas_fallback()
+@functools.lru_cache(maxsize=4)
+def _load_demo_bundle_cached(dataset_key: str = "panaderia") -> dict[str, Any]:
+    """Lee una sola vez los CSV de data/<rubro>/ para que la interacción en Streamlit sea instantánea."""
+    cfg = DATASETS_CATALOG.get(dataset_key, DATASETS_CATALOG["panaderia"])
+    base = cfg["dir"]
+    v_path = base / cfg["ventas"]
+    c_path = base / cfg["consultas"]
+    p_path = base / cfg["pedidos"]
+    cl_path = base / cfg["clientes"]
+
+    ventas = pd.read_csv(v_path) if v_path.exists() else _minimal_ventas_fallback()
     ventas = _normalize_ventas_df(ventas)
 
-    consultas = pd.read_csv(CONSULTAS_PATH) if CONSULTAS_PATH.exists() else pd.DataFrame()
-    pedidos = pd.read_csv(PEDIDOS_PATH) if PEDIDOS_PATH.exists() else pd.DataFrame()
-    clientes = pd.read_csv(CLIENTES_PATH) if CLIENTES_PATH.exists() else pd.DataFrame()
+    consultas = pd.read_csv(c_path) if c_path.exists() else pd.DataFrame()
+    pedidos = pd.read_csv(p_path) if p_path.exists() else pd.DataFrame()
+    clientes = pd.read_csv(cl_path) if cl_path.exists() else pd.DataFrame()
 
     usa_sinteticos = not consultas.empty and not pedidos.empty
     return {
+        "dataset_key": dataset_key,
         "ventas": ventas,
         "consultas": consultas,
         "pedidos": pedidos,
@@ -133,10 +186,11 @@ def _load_demo_bundle_cached() -> dict[str, Any]:
     }
 
 
-def _fallback_load_data(ventas_file: Any = None) -> dict[str, Any]:
+def _fallback_load_data(ventas_file: Any = None, dataset_key: str = "panaderia") -> dict[str, Any]:
     if ventas_file is None:
-        cached = _load_demo_bundle_cached()
+        cached = _load_demo_bundle_cached(dataset_key)
         return {
+            "dataset_key": cached["dataset_key"],
             "ventas": cached["ventas"],
             "consultas": cached["consultas"],
             "pedidos": cached["pedidos"],
@@ -149,6 +203,7 @@ def _fallback_load_data(ventas_file: Any = None) -> dict[str, Any]:
     raw = pd.read_csv(ventas_file)
     ventas_custom = _normalize_ventas_df(raw)
     return {
+        "dataset_key": "custom",
         "ventas": ventas_custom,
         "consultas": pd.DataFrame(),
         "pedidos": pd.DataFrame(),
@@ -624,22 +679,25 @@ def _call_src_function(module_name: str, func_name: str, *args: Any, **kwargs: A
         return False, None
 
 
-def safe_load_data(ventas_file: Any = None) -> tuple[dict[str, Any], bool]:
+def safe_load_data(ventas_file: Any = None, dataset_key: str = "panaderia") -> tuple[dict[str, Any], bool]:
+    if ventas_file is None and dataset_key != "panaderia":
+        return _fallback_load_data(None, dataset_key=dataset_key), False
     ok, res = _call_src_function("data_manager", "load_data", ventas_file)
     if ok:
         if isinstance(res, dict) and isinstance(res.get("ventas"), pd.DataFrame) and not res["ventas"].empty:
-            fallback_bundle = _fallback_load_data(None) if ventas_file is None else _fallback_load_data(ventas_file)
+            fallback_bundle = _fallback_load_data(None, dataset_key=dataset_key) if ventas_file is None else _fallback_load_data(ventas_file)
             merged = {**fallback_bundle, **res}
             merged["ventas"] = _normalize_ventas_df(merged["ventas"])
             return merged, True
         if isinstance(res, pd.DataFrame) and not res.empty:
-            fallback_bundle = _fallback_load_data(None) if ventas_file is None else _fallback_load_data(ventas_file)
+            fallback_bundle = _fallback_load_data(None, dataset_key=dataset_key) if ventas_file is None else _fallback_load_data(ventas_file)
             fallback_bundle["ventas"] = _normalize_ventas_df(res)
             return fallback_bundle, True
     try:
-        return _fallback_load_data(ventas_file), False
+        return _fallback_load_data(ventas_file, dataset_key=dataset_key), False
     except Exception:
         return {
+            "dataset_key": dataset_key,
             "ventas": _minimal_ventas_fallback(),
             "consultas": pd.DataFrame(),
             "pedidos": pd.DataFrame(),
@@ -714,9 +772,10 @@ def run_full_pipeline(
     margen_bruto_pct: float = 60.0,
     aplica_subsidio: bool = True,
     modo_temporada: str = "Temporada Alta Verano (Dic - Feb)",
+    dataset_key: str = "panaderia",
 ) -> dict[str, Any]:
     """Ejecuta el pipeline completo de punta a punta con resiliencia ante fallos."""
-    datasets, st_data = safe_load_data(file_or_path)
+    datasets, st_data = safe_load_data(file_or_path, dataset_key=dataset_key)
     diagnostico, st_ana = safe_get_diagnostics(datasets)
     prediccion, st_pred = safe_predict_growth(datasets, meses_horizonte=meses_horizonte)
     simulacion, st_sim = safe_simulate_scenarios(
@@ -795,15 +854,27 @@ def main() -> None:
         st.subheader("📂 Fuente de datos")
         modo_datos = st.radio(
             "Origen de datos:",
-            options=["Dataset Demo Panadería (1 clic)", "Subir CSV propio (ventas.csv)"],
+            options=[
+                "🥐 Panadería (Demo)",
+                "🍕 Pizzería (Demo)",
+                "🎁 Tienda de Regalos (Demo)",
+                "Subir CSV propio (ventas.csv)",
+            ],
             index=0,
         )
+
+        dataset_map = {
+            "🥐 Panadería (Demo)": "panaderia",
+            "🍕 Pizzería (Demo)": "pizzeria",
+            "🎁 Tienda de Regalos (Demo)": "tienda_regalos",
+        }
+        dataset_key = dataset_map.get(modo_datos, "panaderia")
 
         uploaded_file = None
         if modo_datos == "Subir CSV propio (ventas.csv)":
             uploaded_file = st.file_uploader("Sube tu archivo de boletas CSV", type=["csv"])
             if uploaded_file is None:
-                st.info("Usando data/ventas.csv mientras cargas un archivo propio.")
+                st.info("Usando data/panaderia/ventas.csv mientras cargas un archivo propio.")
 
         st.divider()
         st.subheader("⚙️ Supuestos configurables")
@@ -835,6 +906,7 @@ def main() -> None:
         margen_bruto_pct=margen_bruto_pct,
         aplica_subsidio=aplica_subsidio,
         modo_temporada=modo_temporada,
+        dataset_key=dataset_key,
     )
     datasets = resultado["datasets"]
     diagnostico = resultado["diagnostico"]
