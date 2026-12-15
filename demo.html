@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo | Impulso Pyme</title>
+  <meta name="description" content="Demo interactiva de Impulso Pyme: diagnóstico, predicción, simulador económico y perfil juvenil recomendado para una panadería del Litoral Central.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./"><img src="assets/img/logo.svg" alt=""> Impulso Pyme</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="./">Inicio</a>
+        <a class="btn btn-ghost btn-sm" href="./#solucion">Cómo funciona</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <div class="demo-head">
+      <span class="eyebrow">Demo interactiva</span>
+      <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">Panadería y Pastelería del Litoral Central</h1>
+      <p class="muted small">
+        <span class="tag tag-real">Ventas reales</span> 105.855 boletas (jun 2025 – 13 dic 2026), de un dataset público adaptado a Chile.
+        <span class="tag tag-synth">Sintético</span> consultas, pedidos y clientes.
+        Los costos y márgenes son supuestos que puedes ajustar en el paso 3.
+      </p>
+      <noscript><div class="callout bad">Esta demo necesita JavaScript.</div></noscript>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Pasos">
+      <button class="tab" role="tab" id="tab-diag" aria-controls="p-diag" aria-selected="true">1. Diagnóstico</button>
+      <button class="tab" role="tab" id="tab-pred" aria-controls="p-pred" aria-selected="false" tabindex="-1">2. Predicción</button>
+      <button class="tab" role="tab" id="tab-sim" aria-controls="p-sim" aria-selected="false" tabindex="-1">3. Simulador</button>
+      <button class="tab" role="tab" id="tab-perfil" aria-controls="p-perfil" aria-selected="false" tabindex="-1">4. Perfil joven</button>
+    </div>
+
+    <!-- 1. DIAGNÓSTICO -->
+    <section class="panel" id="p-diag" role="tabpanel" aria-labelledby="tab-diag">
+      <div class="grid grid-4" id="kpis"></div>
+      <div class="grid grid-2">
+        <div class="card chart-card">
+          <h3>Ventas mensuales <span class="tag tag-real">ventas.csv</span></h3>
+          <div class="legend"><span style="--sw:#1d4ed8">Mes normal</span><span style="--sw:#f59e0b">Verano (ene–feb)</span></div>
+          <div id="ch-mensual"></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Cuello de botella por hora</h3>
+          <div class="legend"><span style="--sw:#94a3b8">Boletas en mesón / día (real)</span><span style="--sw:#b91c1c">% consultas sin respuesta (sintético)</span></div>
+          <div id="ch-hora"></div>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div>
+          <h3>Hallazgos clave</h3>
+          <div class="callout info" style="margin-bottom:1rem"><strong>Diagnóstico:</strong> <span id="resumen"></span></div>
+          <div id="alertas" class="grid"></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Mix de ventas por categoría</h3>
+          <div id="ch-cat"></div>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <h3>Conversión según demora en responder <span class="tag tag-synth">Sintético</span></h3>
+        <div id="ch-conv"></div>
+      </div>
+    </section>
+
+    <!-- 2. PREDICCIÓN -->
+    <section class="panel" id="p-pred" role="tabpanel" aria-labelledby="tab-pred" hidden>
+      <div class="card chart-card">
+        <h3 id="pred-title">Pronóstico estacional</h3>
+        <p class="small muted">Proyección hecha con el historial hasta diciembre de 2026. <code>ventas_futuro.csv</code> se reserva para medir el error y no se muestra.</p>
+        <div class="legend"><span style="--sw:#0f172a">Histórico</span><span style="--sw:#94a3b8">Pronóstico base</span><span style="--sw:#15803d">Pronóstico + captura digital con talento joven</span></div>
+        <div id="ch-pred"></div>
+      </div>
+      <h3>Oportunidades cuantificadas</h3>
+      <div class="grid grid-3" id="oportunidades"></div>
+    </section>
+
+    <!-- 3. SIMULADOR -->
+    <section class="panel" id="p-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+      <div class="card">
+        <h3>Supuestos <span class="small muted">(el CSV de ventas no trae costos ni sueldos)</span></h3>
+        <div class="controls">
+          <div class="control">
+            <label for="in-temporada">Escenario temporal</label>
+            <select id="in-temporada">
+              <option value="verano">Verano (dic–feb)</option>
+              <option value="anual">Promedio anual</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="in-margen">Margen bruto <output id="out-margen" for="in-margen"></output></label>
+            <input type="range" id="in-margen" min="40" max="75" step="5">
+          </div>
+          <div class="control">
+            <label for="in-costo">Costo empresa mensual <output id="out-costo" for="in-costo"></output></label>
+            <input type="range" id="in-costo" min="400000" max="1100000" step="20000">
+          </div>
+          <div class="control" style="align-self:end">
+            <label class="check"><input type="checkbox" id="in-subsidio"> Aplicar Subsidio Empleo Joven (SENCE, referencial)</label>
+            <button class="btn btn-ghost btn-sm" id="btn-reset" type="button" style="margin-top:.6rem">Restablecer supuestos</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-2" id="sim-costos"></div>
+      <div class="grid grid-3" id="escenarios"></div>
+      <div class="card chart-card">
+        <h3>Costo neto vs. retorno mensual por escenario</h3>
+        <div class="legend"><span style="--sw:#ef4444">Costo neto de contratar</span><span style="--sw:#10b981">Retorno de margen generado</span></div>
+        <div id="ch-sim"></div>
+      </div>
+      <div class="callout" id="veredicto" aria-live="polite"></div>
+    </section>
+
+    <!-- 4. PERFIL -->
+    <section class="panel" id="p-perfil" role="tabpanel" aria-labelledby="tab-perfil" hidden>
+      <h2 id="perfil-cargo" style="font-size:1.5rem"></h2>
+      <div class="callout info" id="perfil-just"></div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Condiciones sugeridas</h3>
+          <ul id="perfil-cond"></ul>
+          <h3>Habilidades clave</h3>
+          <ul id="perfil-skills"></ul>
+        </div>
+        <div class="card">
+          <h3>Plan de impacto: primeros 90 días</h3>
+          <ul class="list-check" id="perfil-tareas"></ul>
+        </div>
+      </div>
+      <div>
+        <div class="toolbar" style="justify-content:space-between;margin-bottom:.8rem">
+          <h3 style="margin:0">Aviso laboral listo para publicar</h3>
+          <div class="toolbar">
+            <button class="btn btn-ghost btn-sm" id="btn-copy" type="button">Copiar aviso</button>
+            <button class="btn btn-primary btn-sm" id="btn-md" type="button">Descargar resumen (.md)</button>
+          </div>
+        </div>
+        <pre class="aviso" id="aviso"></pre>
+        <p class="small muted" id="copy-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div><strong style="color:#fff">Impulso Pyme</strong>: Hackatón Samsung Innovation Campus 2026</div>
+      <div>Versión web estática de la app Streamlit (<code>app.py</code>). Datos exportados con <code>exportar_web.py</code>.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/sim.js"></script>
+  <script src="assets/js/demo.js"></script>
+</body>
+</html>
