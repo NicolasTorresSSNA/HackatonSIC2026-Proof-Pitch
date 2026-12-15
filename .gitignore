@@ -3,6 +3,7 @@ venv/
 .venv/
 env/
 
+
 # Caché de Python y tests
 __pycache__/
 *.py[cod]

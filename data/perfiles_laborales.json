@@ -1,0 +1,239 @@
+[
+    {
+        "id": "PL-001",
+        "nombre": "Asistente de Marketing digital",
+        "area": "Marketing",
+        "nivel": "Junior",
+        "descripcion": "Apoyar la presencia digital y la captación de clientes.",
+        "competencias": [
+            "Redes sociales",
+            "Contenido",
+            "Marketing"
+        ],
+        "necesidades_empresariales": [
+            "Baja visibilidad digital",
+            "Redes sociales desactualizadas",
+            "Escasa captación de clientes"
+        ],
+        "funciones": [
+            "Planificar publicaciones",
+            "Crear contenido digital",
+            "Monitorear métricas de campañas"
+        ],
+        "palabras_clave": [
+            "publicidad",
+            "redes sociales",
+            "contenido",
+            "alcance"
+        ],
+        "modalidades_posibles": [
+            "Jornada completa",
+            "Jornada parcial",
+            "Talento compartido"
+        ],
+        "apto_talento_compartido": true
+    },
+    {
+        "id": "PL-002",
+        "nombre": "Asistente de Ventas",
+        "area": "Comercial",
+        "nivel": "Junior",
+        "descripcion": "Apoyar la gestión comercial y el seguimiento de clientes.",
+        "competencias": [
+            "CRM",
+            "Ventas",
+            "Comunicación"
+        ],
+        "necesidades_empresariales": [
+            "Baja conversión comercial",
+            "Falta de seguimiento de clientes"
+        ],
+        "funciones": [
+            "Actualizar CRM",
+            "Realizar seguimiento comercial",
+            "Preparar reportes de ventas"
+        ],
+        "palabras_clave": [
+            "clientes",
+            "prospectos",
+            "conversión",
+            "CRM"
+        ],
+        "modalidades_posibles": [
+            "Jornada completa",
+            "Jornada parcial",
+            "Talento compartido"
+        ],
+        "apto_talento_compartido": true
+    },
+    {
+        "id": "PL-003",
+        "nombre": "Asistente de Análisis de datos",
+        "area": "Datos",
+        "nivel": "Junior",
+        "descripcion": "Apoyar la transformación de datos en información para decisiones.",
+        "competencias": [
+            "Excel",
+            "Datos",
+            "Dashboards"
+        ],
+        "necesidades_empresariales": [
+            "Falta de indicadores",
+            "Datos dispersos",
+            "Reportes manuales"
+        ],
+        "funciones": [
+            "Limpiar datos",
+            "Construir dashboards",
+            "Preparar reportes de indicadores"
+        ],
+        "palabras_clave": [
+            "KPI",
+            "Excel",
+            "reportes",
+            "datos"
+        ],
+        "modalidades_posibles": [
+            "Jornada completa",
+            "Jornada parcial",
+            "Talento compartido"
+        ],
+        "apto_talento_compartido": true
+    },
+    {
+        "id": "PL-004",
+        "nombre": "Asistente de Soporte TI",
+        "area": "Tecnología",
+        "nivel": "Junior",
+        "descripcion": "Apoyar la continuidad operativa de los recursos tecnológicos.",
+        "competencias": [
+            "Hardware",
+            "Software",
+            "Soporte"
+        ],
+        "necesidades_empresariales": [
+            "Incidentes tecnológicos",
+            "Equipos sin mantenimiento",
+            "Falta de soporte técnico"
+        ],
+        "funciones": [
+            "Atender incidentes básicos",
+            "Configurar equipos",
+            "Documentar soluciones"
+        ],
+        "palabras_clave": [
+            "computadores",
+            "incidentes",
+            "software",
+            "hardware"
+        ],
+        "modalidades_posibles": [
+            "Jornada completa",
+            "Jornada parcial",
+            "Talento compartido"
+        ],
+        "apto_talento_compartido": true
+    },
+    {
+        "id": "PL-005",
+        "nombre": "Asistente de administración",
+        "area": "Administración",
+        "nivel": "Junior",
+        "descripcion": "Apoyar la organización documental y administrativa.",
+        "competencias": [
+            "Excel",
+            "Organización",
+            "Documentación"
+        ],
+        "necesidades_empresariales": [
+            "Sobrecarga administrativa",
+            "Documentación desorganizada",
+            "Procesos manuales"
+        ],
+        "funciones": [
+            "Organizar documentos",
+            "Actualizar registros",
+            "Preparar planillas administrativas"
+        ],
+        "palabras_clave": [
+            "archivos",
+            "documentos",
+            "planillas",
+            "registros"
+        ],
+        "modalidades_posibles": [
+            "Jornada completa",
+            "Jornada parcial",
+            "Talento compartido"
+        ],
+        "apto_talento_compartido": true
+    },
+    {
+        "id": "PL-006",
+        "nombre": "Asistente de E-commerce / Venta online",
+        "area": "Comercio electrónico",
+        "nivel": "Junior",
+        "descripcion": "Apoyar la operación de canales de venta online.",
+        "competencias": [
+            "E-commerce",
+            "Catálogo",
+            "Pedidos",
+            "Inventario"
+        ],
+        "necesidades_empresariales": [
+            "Catálogo desactualizado",
+            "Dificultades en gestión de pedidos",
+            "Escasas ventas digitales"
+        ],
+        "funciones": [
+            "Actualizar catálogo",
+            "Gestionar pedidos",
+            "Revisar disponibilidad de productos"
+        ],
+        "palabras_clave": [
+            "tienda online",
+            "catálogo",
+            "pedidos",
+            "stock"
+        ],
+        "modalidades_posibles": [
+            "Jornada completa",
+            "Jornada parcial",
+            "Talento compartido"
+        ],
+        "apto_talento_compartido": true
+    },
+    {
+        "id": "PL-007",
+        "nombre": "Asistente de Logística",
+        "area": "Logística",
+        "nivel": "Junior",
+        "descripcion": "Apoyar la coordinación del flujo de productos.",
+        "competencias": [
+            "Inventario",
+            "Coordinación de envíos y recepción"
+        ],
+        "necesidades_empresariales": [
+            "Desorden de inventario",
+            "Retrasos en despachos",
+            "Problemas de recepción"
+        ],
+        "funciones": [
+            "Actualizar inventario",
+            "Coordinar envíos y recepción",
+            "Registrar movimientos de productos"
+        ],
+        "palabras_clave": [
+            "bodega",
+            "despachos",
+            "recepción",
+            "stock"
+        ],
+        "modalidades_posibles": [
+            "Jornada completa",
+            "Jornada parcial",
+            "Talento compartido"
+        ],
+        "apto_talento_compartido": true
+    }
+]
