@@ -1,0 +1,14 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Caché de Python y tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Archivos locales / SO
+.DS_Store
+Thumbs.db
+.env
